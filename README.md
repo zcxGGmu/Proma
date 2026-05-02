@@ -87,9 +87,64 @@ Proma 全协议大模型渠道支持，支持国内外所有渠道模型，通�
 
 ## 快速开始
 
+### 下载预编译版本
+
 下载适合你平台的最新版本：
 
 **[下载 Proma](https://github.com/ErlichLiu/Proma/releases)**
+
+### 从源码安装
+
+如果你希望从源码构建 Proma，或者参与开发，请按以下步骤操作。
+
+#### 环境要求
+
+- **Bun** 1.2.5+（运行时和包管理器）
+- **macOS** / **Windows** / **Linux**
+
+#### 安装步骤
+
+```bash
+# 1. 克隆仓库
+git clone https://github.com/ErlichLiu/Proma.git
+cd Proma
+
+# 2. 安装依赖（包含所有 workspace 包）
+bun install
+
+# 3. 开发模式启动（推荐，带热重载）
+bun run dev
+
+# 或构建生产版本后运行
+bun run electron:build
+bun run electron:start
+```
+
+#### 打包分发
+
+```bash
+cd apps/electron
+
+# macOS
+bun run dist:mac
+
+# Windows
+bun run dist:win
+
+# Linux
+bun run dist:linux
+
+# 当前架构快速打包
+bun run dist:fast
+```
+
+#### 常见问题
+
+| 问题 | 解决 |
+|------|------|
+| `Cannot find module '@anthropic-ai/claude-agent-sdk'` | 确保 `bun install` 成功，且可选依赖已安装 |
+| Agent 功能无法使用 | 检查对应平台的 SDK 子包是否存在，如 `node_modules/@anthropic-ai/claude-agent-sdk-darwin-arm64/` |
+| 构建后白屏 | 确认 `dist/renderer/` 目录存在且包含 `index.html` |
 
 ## 配置指南
 
